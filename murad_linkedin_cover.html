@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murad Shah – LinkedIn Cover</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@600;700&family=Exo+2:wght@300;400;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1584px;
+    height: 396px;
+    overflow: hidden;
+    background: #020b18;
+    font-family: 'Exo 2', sans-serif;
+  }
+
+  .cover {
+    width: 1584px;
+    height: 396px;
+    position: relative;
+    background: linear-gradient(135deg, #020b18 0%, #061428 50%, #020e1f 100%);
+    overflow: hidden;
+  }
+
+  /* Animated grid */
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,200,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridShift 20s linear infinite;
+  }
+
+  @keyframes gridShift {
+    0% { background-position: 0 0; }
+    100% { background-position: 40px 40px; }
+  }
+
+  /* Glowing orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+  }
+  .orb1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, #00c8ff, transparent);
+    top: -100px; left: -80px;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .orb2 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, #ff3c3c, transparent);
+    bottom: -80px; right: 200px;
+    animation: pulse 5s ease-in-out infinite reverse;
+  }
+  .orb3 {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, #00ff88, transparent);
+    top: 50px; right: 500px;
+    opacity: 0.15;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.2); opacity: 0.45; }
+  }
+
+  /* Hex pattern right side */
+  .hex-container {
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 500px;
+    height: 440px;
+    opacity: 0.07;
+  }
+
+  /* Scanlines */
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,200,255,0.015) 2px,
+      rgba(0,200,255,0.015) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* Left accent bar */
+  .accent-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(180deg, #00c8ff, #ff3c3c, #00ff88);
+    box-shadow: 0 0 20px rgba(0,200,255,0.8);
+  }
+
+  /* Content */
+  .content {
+    position: absolute;
+    left: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+  }
+
+  .tag-line {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: #00c8ff;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.9;
+  }
+
+  .tag-line::before {
+    content: '> ';
+    color: #ff3c3c;
+  }
+
+  .name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 88px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 0.9;
+    letter-spacing: -1px;
+    text-shadow: 0 0 40px rgba(0,200,255,0.3);
+  }
+
+  .name span {
+    color: #00c8ff;
+    text-shadow: 0 0 30px rgba(0,200,255,0.6);
+  }
+
+  .divider {
+    width: 280px;
+    height: 2px;
+    background: linear-gradient(90deg, #00c8ff, transparent);
+    margin: 18px 0;
+    box-shadow: 0 0 10px rgba(0,200,255,0.5);
+  }
+
+  .title {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  .title strong {
+    color: #ff3c3c;
+    font-weight: 800;
+  }
+
+  /* Skill pills */
+  .pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    max-width: 700px;
+  }
+
+  .pill {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: #00c8ff;
+    border: 1px solid rgba(0,200,255,0.35);
+    padding: 5px 14px;
+    letter-spacing: 1.5px;
+    background: rgba(0,200,255,0.06);
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .pill.red {
+    color: #ff3c3c;
+    border-color: rgba(255,60,60,0.35);
+    background: rgba(255,60,60,0.06);
+  }
+
+  .pill.green {
+    color: #00ff88;
+    border-color: rgba(0,255,136,0.35);
+    background: rgba(0,255,136,0.06);
+  }
+
+  /* Right side stats */
+  .stats {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-end;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .stat-number {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: #00c8ff;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(0,200,255,0.5);
+  }
+
+  .stat-number.red { color: #ff3c3c; text-shadow: 0 0 20px rgba(255,60,60,0.5); }
+  .stat-number.green { color: #00ff88; text-shadow: 0 0 20px rgba(0,255,136,0.5); }
+
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .stat-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,200,255,0.3));
+  }
+
+  /* Bottom banner */
+  .bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 38px;
+    background: rgba(0,200,255,0.04);
+    border-top: 1px solid rgba(0,200,255,0.12);
+    display: flex;
+    align-items: center;
+    padding: 0 60px;
+    gap: 40px;
+    z-index: 10;
+  }
+
+  .bottom-item {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .bottom-item span {
+    color: rgba(0,200,255,0.6);
+    margin-right: 8px;
+  }
+
+  /* Vertical text right edge */
+  .vertical-text {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: rgba(0,200,255,0.2);
+    letter-spacing: 4px;
+    white-space: nowrap;
+    z-index: 10;
+  }
+
+  /* Circuit lines */
+  .circuit {
+    position: absolute;
+    top: 0;
+    right: 300px;
+    width: 2px;
+    height: 60px;
+    background: linear-gradient(180deg, transparent, rgba(0,200,255,0.3));
+  }
+  .circuit::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(0,200,255,0.3), transparent);
+  }
+
+  .circuit2 {
+    position: absolute;
+    bottom: 38px;
+    right: 460px;
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(0deg, transparent, rgba(255,60,60,0.25));
+  }
+  .circuit2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,60,60,0.25), transparent);
+  }
+
+  /* Dot node */
+  .node {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00c8ff;
+    box-shadow: 0 0 10px #00c8ff;
+  }
+  .node1 { right: 294px; top: 60px; }
+  .node2 { right: 458px; bottom: 118px; background: #ff3c3c; box-shadow: 0 0 10px #ff3c3c; }
+
+  /* Shield icon SVG */
+  .shield {
+    position: absolute;
+    right: 420px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.04;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="scanlines"></div>
+  <div class="accent-bar"></div>
+  <div class="circuit"></div>
+  <div class="circuit2"></div>
+  <div class="node node1"></div>
+  <div class="node node2"></div>
+
+  <!-- Big shield watermark -->
+  <div class="shield">
+    <svg width="320" height="360" viewBox="0 0 100 115" fill="white">
+      <path d="M50 0 L95 20 L95 55 C95 80 75 100 50 115 C25 100 5 80 5 55 L5 20 Z"/>
+    </svg>
+  </div>
+
+  <!-- Hex pattern -->
+  <svg class="hex-container" viewBox="0 0 500 440" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="hex" x="0" y="0" width="60" height="52" patternUnits="userSpaceOnUse">
+        <polygon points="30,2 58,17 58,47 30,62 2,47 2,17" fill="none" stroke="white" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="500" height="440" fill="url(#hex)"/>
+  </svg>
+
+  <!-- Main Content -->
+  <div class="content">
+    <div class="tag-line">CYBERSECURITY · RED TEAMING · AI</div>
+    <div class="name">MURAD<br><span>SHAH</span></div>
+    <div class="divider"></div>
+    <div class="title"><strong>NOT FOR HIRE</strong> · BUILDING A LEGACY IN PUBLIC</div>
+    <div class="pills">
+      <div class="pill red">RED TEAMING</div>
+      <div class="pill">FORTINET</div>
+      <div class="pill">THREAT INTEL</div>
+      <div class="pill green">OSINT</div>
+      <div class="pill">AWS CLOUD</div>
+      <div class="pill red">PROMPT ENGINEERING</div>
+      <div class="pill">NETWORKING</div>
+    </div>
+  </div>
+
+  <!-- Right Stats -->
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-number">20<span style="font-size:30px;color:rgba(0,200,255,0.6)">+</span></div>
+      <div class="stat-label">CERTIFICATIONS</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-number red">10<span style="font-size:26px;color:rgba(255,60,60,0.6)">+</span></div>
+      <div class="stat-label">YRS LEARNING</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-number green">∞</div>
+      <div class="stat-label">CURIOSITY</div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bottom-bar">
+    <div class="bottom-item"><span>◈</span>CYBERSECURITY THOUGHT LEADER</div>
+    <div class="bottom-item"><span>◈</span>PERSONAL BRAND · LINKEDIN</div>
+    <div class="bottom-item"><span>◈</span>FORTINET · AWS · ARCX · SECURITY BLUE TEAM</div>
+  </div>
+
+  <div class="vertical-text">MURAD SHAH · CYBERSECURITY · 2026</div>
+</div>
+</body>
+</html>

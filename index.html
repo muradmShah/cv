@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Murad Shah – Technical Summary</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #05080f;
+    --surface: #0c1220;
+    --card: #111928;
+    --border: #1e2d45;
+    --accent: #00c8ff;
+    --accent2: #0af5b0;
+    --accent3: #f5a623;
+    --text: #e2eaf5;
+    --muted: #6b80a0;
+    --heading: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,200,255,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -150px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(10,245,176,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    border-left: 3px solid var(--accent);
+    padding-left: 24px;
+    margin-bottom: 40px;
+    animation: fadeSlide 0.6s ease both;
+  }
+  .header-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 800;
+    color: var(--heading);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+  .header h1 span { color: var(--accent); }
+  .header-sub {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* ROLE BADGES */
+  .role-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 36px;
+    animation: fadeSlide 0.7s ease both;
+  }
+  .role-badge {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    position: relative;
+    overflow: hidden;
+  }
+  .role-badge::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--accent2);
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 32px;
+    animation: fadeSlide 0.8s ease both;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SUMMARY BLOCK */
+  .summary-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    line-height: 1.85;
+    font-size: 15px;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+  }
+  .summary-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), transparent);
+  }
+  .summary-block p { margin-bottom: 14px; }
+  .summary-block p:last-child { margin-bottom: 0; }
+  .summary-block strong {
+    color: var(--heading);
+    font-weight: 500;
+  }
+  .highlight { color: var(--accent2); font-weight: 500; }
+  .highlight-gold { color: var(--accent3); font-weight: 500; }
+
+  /* SKILLS GRID */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .skill-card-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .skill-card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--heading);
+    margin-bottom: 6px;
+  }
+  .skill-card-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* TARGET ROLES TABLE */
+  .roles-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .roles-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .roles-table td {
+    padding: 14px;
+    font-size: 13.5px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .roles-table tr:last-child td { border-bottom: none; }
+  .roles-table tr:hover td { background: rgba(0,200,255,0.03); }
+  .role-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--heading);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .role-fit {
+    color: var(--accent2);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    margin-top: 3px;
+  }
+  .role-keywords {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--heading);
+  }
+  .footer-brand span { color: var(--accent); }
+  .footer-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .summary-block { padding: 20px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-label">// Technical Summary · LinkedIn Ready</div>
+    <h1>Murad <span>Shah</span></h1>
+    <div class="header-sub">ICT Infrastructure Officer · BPS-17 &nbsp;|&nbsp; Cybersecurity · Networking · Cloud · Virtualization</div>
+  </div>
+
+  <!-- TARGET ROLE BADGES -->
+  <div class="role-strip">
+    <div class="role-badge">Network Administrator</div>
+    <div class="role-badge">Network Engineer</div>
+    <div class="role-badge">Network Security Engineer</div>
+    <div class="role-badge">Cloud Associate</div>
+  </div>
+
+  <!-- PROFESSIONAL SUMMARY -->
+  <div class="section">
+    <div class="section-title">Professional Summary</div>
+    <div class="summary-block">
+      <p>
+        <strong>Murad Shah</strong> is a results-driven <span class="highlight">ICT Infrastructure Officer (BPS-17)</span> with hands-on expertise spanning enterprise networking, cybersecurity operations, cloud fundamentals, and data center infrastructure. He brings end-to-end technical ownership — from physical layer structured cabling to logical network design, from firewall configuration to cloud architecture fundamentals.
+      </p>
+      <p>
+        With a proven track record in <span class="highlight">enterprise network design, VLAN segmentation, routing & switching, and security hardening</span>, Murad operates with the discipline of an engineer and the foresight of an infrastructure strategist. He has configured and managed <span class="highlight-gold">SANGFOR Firewalls</span>, executed VAPT assessments, and maintained high-availability infrastructure with a focus on uptime, reliability, and threat mitigation.
+      </p>
+      <p>
+        On the cloud frontier, Murad holds foundational competency across <span class="highlight">AWS, Microsoft Azure, and Google Cloud Platform</span> — including EC2 provisioning, S3 storage management, VPC design, and IAM fundamentals — positioning him as a capable contributor in hybrid and cloud-first environments.
+      </p>
+      <p>
+        His philosophy is simple: <span class="highlight-gold">build secure, build resilient, build forward.</span> Whether managing UPS infrastructure, deploying virtual machines through VMware hypervisors, or responding to security incidents, Murad approaches every task with technical precision and a security-first mindset.
+      </p>
+    </div>
+  </div>
+
+  <!-- CORE COMPETENCIES -->
+  <div class="section">
+    <div class="section-title">Core Competencies</div>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-card-label">Domain 01</div>
+        <div class="skill-card-title">Enterprise Networking</div>
+        <div class="skill-card-desc">VLANs · Routing & Switching · TCP/IP · Structured Cabling · Core & Access Switches · Patch Panels</div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-label">Domain 02</div>
+        <div class="skill-card-title">Network Security</div>
+        <div class="skill-card-desc">Firewall Config · SANGFOR · VAPT · SOC Concepts · Threat Monitoring · Security Hardening · Incident Response</div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-label">Domain 03</div>
+        <div class="skill-card-title">Cloud Computing</div>
+        <div class="skill-card-desc">AWS EC2 · S3 · VPC · Azure Fundamentals · GCP Fundamentals · IAM · Hybrid Cloud Concepts</div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-label">Domain 04</div>
+        <div class="skill-card-title">Virtualization</div>
+        <div class="skill-card-desc">VMware · Hypervisors · Virtual Machine Deployment · Backup Infrastructure · Disaster Recovery</div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-label">Domain 05</div>
+        <div class="skill-card-title">IT Infrastructure</div>
+        <div class="skill-card-desc">Server Administration · Windows Deployment · UPS & Power Management · Infrastructure Monitoring · IT Operations</div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-label">Domain 06</div>
+        <div class="skill-card-title">Data Center Ops</div>
+        <div class="skill-card-desc">Data Center Infrastructure · Network Availability · Backup & Recovery · System Reliability · Operational Continuity</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ROLE-SPECIFIC FIT -->
+  <div class="section">
+    <div class="section-title">Role-Specific Alignment for HR Managers</div>
+    <div class="summary-block" style="padding: 0; overflow: hidden;">
+      <table class="roles-table">
+        <thead>
+          <tr>
+            <th style="width:200px;">Target Role</th>
+            <th>Key Qualifications</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="role-name">Network Administrator</div>
+              <div class="role-fit">✓ Strong Fit</div>
+            </td>
+            <td class="role-keywords">
+              Hands-on experience with enterprise switch/router management, VLAN design, structured cabling, patch panels, TCP/IP troubleshooting, and infrastructure monitoring. Capable of maintaining network uptime and performing day-to-day operations independently.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="role-name">Network Engineer</div>
+              <div class="role-fit">✓ Strong Fit</div>
+            </td>
+            <td class="role-keywords">
+              Proficient in enterprise network design, routing & switching protocols, access and core switch configuration, and data center networking. Experience in designing and implementing reliable, scalable network architectures.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="role-name">Network Security Engineer</div>
+              <div class="role-fit">✓ Growing Fit</div>
+            </td>
+            <td class="role-keywords">
+              Practical knowledge of SANGFOR Firewall configuration, VAPT execution, SOC workflows, threat monitoring, security hardening, and incident response. Strong risk awareness and security-first approach to infrastructure management.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="role-name">Cloud Associate</div>
+              <div class="role-fit">✓ Entry–Mid Fit</div>
+            </td>
+            <td class="role-keywords">
+              Foundational cloud expertise across AWS (EC2, S3, VPC), Azure, and GCP. Understands cloud infrastructure design, IAM, and hybrid deployment models. Currently advancing hands-on cloud skills to bridge from on-premise to cloud operations.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PROFESSIONAL VALUES -->
+  <div class="section">
+    <div class="section-title">What You Get When You Hire Murad</div>
+    <div class="summary-block">
+      <p>
+        <strong>Technical Ownership.</strong> Murad doesn't wait to be told what's broken — he monitors, detects, and resolves. From physical layer faults to firewall misconfigurations, he takes full responsibility for the infrastructure he manages.
+      </p>
+      <p>
+        <strong>Security Mindset Embedded in Operations.</strong> Every network decision Murad makes considers the security implications. He doesn't treat cybersecurity as a separate department — it's part of how he thinks about infrastructure.
+      </p>
+      <p>
+        <strong>Continuous Learner, Immediate Contributor.</strong> Murad is actively building expertise across cloud platforms, VAPT methodologies, and advanced networking — meaning every month he brings more capability to your team than the month before.
+      </p>
+      <p>
+        <strong>One-Man Army Capability.</strong> Proven ability to handle multi-domain IT responsibilities — from cabling to servers to cloud — making him exceptionally valuable in lean or growing IT teams where versatility matters.
+      </p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">Murad <span>Shah</span> · ICT Infrastructure Officer</div>
+    <div class="footer-note">From RJ45 to Cloud · Building Secure Infrastructure</div>
+  </div>
+
+</div>
+</body>
+</html>
